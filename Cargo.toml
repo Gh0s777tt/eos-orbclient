@@ -28,7 +28,7 @@ raw-window-handle = { version = "0.5.2", optional = true }
 
 [target.'cfg(target_os = "redox")'.dependencies]
 libc = "0.2"
-libredox = "0.1"
+libredox = { git = "https://gitlab.redox-os.org/Ibuki.O/libredox.git", branch = "fcntl" }
 
 [features]
 default = ["std", "sdl", "unifont"]
