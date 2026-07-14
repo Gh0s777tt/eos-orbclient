@@ -1,38 +1,32 @@
-# orbclient
-The Orbital Client Library. Compatible with Redox and SDL2 (on Linux and Macos).
+# eos-orbclient
 
-[![Build status](https://gitlab.redox-os.org/redox-os/orbclient/badges/master/pipeline.svg)](https://gitlab.redox-os.org/redox-os/orbclient/pipelines)
-[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![crates.io](http://meritbadge.herokuapp.com/orbclient)](https://crates.io/crates/orbclient)
-[![docs.rs](https://docs.rs/orbclient/badge.svg)](https://docs.rs/orbclient)
+**E-OS fork of [`redox-os/orbclient`](https://gitlab.redox-os.org/redox-os/orbclient).** Part of the [**E-OS**](https://github.com/Gh0s777tt/E-OS) ecosystem — a hardened, Crimson-branded downstream of [Redox OS](https://www.redox-os.org).
 
-## Dependencies
-If you are *NOT* using the "bundled" feature (which is off by default) then you need SDL (sdl2)
-installed on your system.
+This repository is the **orbclient** window/graphics client library.
 
-### macos
-On macos you can install the SDL2 library using `brew install sdl2`
+## E-OS changes vs upstream
 
-## Features
-The `std` feature is used to allow building `orbclient` with or without rust `std`.
-This is to enable use by some UEFI apps (e.g. System76 firmware setup, System76 firmware updater) that don't have `std`.
+_None yet_ — pinned to a clean upstream commit. E-OS branding and config for this component are applied via **recipe patches in the [main repo](https://github.com/Gh0s777tt/E-OS)**, not fork commits.
 
-The `"unifont` feature (on by default is used to include the "unifont" font).
+## How it's pinned
 
-The `bundled` feature removes the need to have SDL2 installed locally. The SDL library is compiled from source
-as part of the crate build and bundled with it.
+The E-OS build pins this fork in [`recipes/demos/orbclient/recipe.toml`](https://github.com/Gh0s777tt/E-OS/blob/main/recipes/demos/orbclient/recipe.toml):
 
-### Troubleshooting
+- branch **`master`** · rev **`fff0c81708ae`**
+- up to date with upstream
 
-* Make sure that you work with the current ```nightly``` version of Rust
-  * To make sure of that, please use [rustup](https://github.com/rust-lang-nursery/rustup.rs)
-  * Don't forget to override your work directory with ```rustup override set nightly```
-  * Don't forget to update the ```nightly``` version of Rust with ```rustup update nightly```
-* SDL2 should be automatically with orbclient if you have trouble try to install it ```libsdl2-dev``` manually
-  * For example, with Ubuntu, please to type ```sudo apt-get install libsdl2-dev``` in your console
-* On fedora please type ```sudo dnf install SDL2-devel SDL2-static``` in your console before building.
-  * if during building, this message comes up ```could not find native static library `SDL2main`, perhaps an -L flag is missing?```.
-   Providing the path to the static library might help. You can provide this path via ```RUSTFLAGS='-L <path-to-folder-with-libSDL2.a>' cargo b ...```.
-   At the moment of writing, the SDL2 library is stored under **/usr/lib64** on fedora. In this case you would type ```RUSTFLAGS='-L /usr/lib64' cargo r --example simple```
-   to start the simple example.
-* Other problem? Do not hesitate to create a new issue!
+## Build standalone
+
+This fork is normally built by the E-OS cookbook (`make CI=1 …` in the [main repo](https://github.com/Gh0s777tt/E-OS)). To build it on its own you need the Redox toolchain; see the main repo's [build guide](https://github.com/Gh0s777tt/E-OS/blob/main/docs/building.md).
+
+## Hosting
+
+**GitLab (source of truth):** https://gitlab.com/e-os/eos-orbclient  
+**GitHub (read-only mirror):** https://github.com/Gh0s777tt/eos-orbclient
+
+## License
+
+MIT (inherited from upstream Redox). The E-OS project as a whole is AGPL-3.0; see the [main repo](https://github.com/Gh0s777tt/E-OS/blob/main/LICENSE).
+
+---
+[E-OS main repo](https://github.com/Gh0s777tt/E-OS) · [Docs](https://github.com/Gh0s777tt/E-OS/tree/main/docs) · [Upstream](https://gitlab.redox-os.org/redox-os/orbclient)
